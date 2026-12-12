@@ -6,198 +6,283 @@
   <title>Кликер — карта</title>
   <style>
     * { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #101923;
-      color: white;
-      font-family: system-ui, sans-serif;
-    }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #101923;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
 
-    .game {
-      position: relative;
-      width: min(94vw, 900px);
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 5px solid #182a31;
-      border-radius: 16px;
-      background: #244b43;
-      box-shadow: 0 18px 50px #0009;
-    }
+.game {
+  --cols: 20;
+  --rows: 12;
+  position: relative;
+  width: min(100vw, 150vh);
+  height: min(100vh, 66.667vw);
+  overflow: hidden;
+  background: #087c3d;
+  isolation: isolate;
+}
 
-    .tiles {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: repeat(14, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-    }
+.tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
 
-    .tile { background: #168d42; }
-    .tile:nth-child(3n) { background: #087c3a; }
-    .tile:nth-child(4n) { background: #23a64e; }
-    .tile:nth-child(7n) { background: #176f43; }
+.tile {
+  position: relative;
+  background: #159747;
+}
 
-    .tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(13),
-    .tile:nth-child(14), .tile:nth-child(15), .tile:nth-child(28),
-    .tile:nth-child(85), .tile:nth-child(98), .tile:nth-child(99),
-    .tile:nth-child(111), .tile:nth-child(112) {
-      background: #24574e;
-    }
+.tile:nth-child(4n) { background: #087c3d; }
+.tile:nth-child(5n) { background: #20a64c; }
+.tile:nth-child(7n) { background: #128744; }
+.tile:nth-child(11n) { background: #0c7139; }
 
-    .path {
-      position: absolute;
-      left: 36%;
-      top: 28%;
-      width: 30%;
-      height: 45%;
-      background: #e9a72e;
-      clip-path: polygon(20% 0, 80% 0, 80% 20%, 100% 20%, 100% 45%,
-        78% 45%, 78% 100%, 53% 100%, 53% 72%, 25% 72%,
-        25% 100%, 0 100%, 0 48%, 20% 48%);
-      filter: drop-shadow(0 5px 0 #a96a19);
-      opacity: .96;
-    }
+/* Рваные тёмные участки по краям карты */
+.tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(3),
+.tile:nth-child(18), .tile:nth-child(19), .tile:nth-child(20),
+.tile:nth-child(21), .tile:nth-child(40),
+.tile:nth-child(41), .tile:nth-child(60),
+.tile:nth-child(161), .tile:nth-child(180),
+.tile:nth-child(181), .tile:nth-child(182),
+.tile:nth-child(199), .tile:nth-child(200),
+.tile:nth-child(22), .tile:nth-child(39),
+.tile:nth-child(42), .tile:nth-child(59),
+.tile:nth-child(162), .tile:nth-child(179) {
+  background: #24574e;
+}
 
-    .chest {
-      position: absolute;
-      width: 58px;
-      height: 38px;
-      border: 4px solid #6b3519;
-      border-radius: 8px;
-      background: linear-gradient(#f5bd54 0 30%, #a95420 31% 100%);
-      box-shadow: 0 6px 0 #542b1a, inset 0 2px 3px #fff8;
-    }
+/* Небольшие тёмные прорехи и неровности */
+.tile:nth-child(26), .tile:nth-child(47), .tile:nth-child(73),
+.tile:nth-child(108), .tile:nth-child(137), .tile:nth-child(155),
+.tile:nth-child(167), .tile:nth-child(95) {
+  background: #176f43;
+}
 
-    .chest::after {
-      content: "";
-      position: absolute;
-      left: 44%;
-      top: 25%;
-      width: 7px;
-      height: 13px;
-      border-radius: 3px;
-      background: #ffdf72;
-      border: 1px solid #70451e;
-    }
+.path {
+  position: absolute;
+  left: 42%;
+  top: 38%;
+  width: 16%;
+  height: 27%;
+  background: #f0a92d;
+  box-shadow: inset 0 0 0 2px #ffc14a;
+}
 
-    .chest.one { left: 10%; top: 26%; }
-    .chest.two { right: 12%; top: 31%; }
-    .chest.three { left: 18%; bottom: 15%; }
-    .chest.four { right: 24%; bottom: 17%; }
+.path::before,
+.path::after {
+  content: "";
+  position: absolute;
+  background: #f0a92d;
+  box-shadow: inset 0 0 0 2px #ffc14a;
+}
 
-    .counter {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 8px 12px;
-      border: 2px solid #a9d8e6;
-      border-radius: 8px;
-      background: #123547;
-      font-weight: 800;
-      box-shadow: 0 4px 0 #071c27;
-    }
+.path::before {
+  left: -42%;
+  top: 24%;
+  width: 42%;
+  height: 48%;
+}
 
-    .center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: grid;
-      justify-items: center;
-      gap: 12px;
-    }
+.path::after {
+  right: -42%;
+  top: 25%;
+  width: 42%;
+  height: 35%;
+}
 
-    .click-button {
-      width: clamp(100px, 16vw, 150px);
-      aspect-ratio: 1;
-      border: 5px solid #74221b;
-      border-radius: 50%;
-      color: white;
-      font-size: clamp(24px, 4vw, 40px);
-      font-weight: 900;
-      cursor: pointer;
-      background: linear-gradient(145deg, #ff6450, #d51f25 65%, #a91320);
-      box-shadow: 0 13px 0 #741824, 0 18px 22px #0008,
-                  inset 0 6px 8px #ffb09a;
-      transition: transform 140ms cubic-bezier(.2,.8,.2,1),
-                  box-shadow 140ms ease,
-                  filter 140ms ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+.chest {
+  position: absolute;
+  z-index: 2;
+  width: clamp(42px, 6vw, 62px);
+  height: clamp(31px, 4vw, 43px);
+  border: 4px solid #63351d;
+  border-radius: 7px;
+  background:
+    linear-gradient(to bottom, #f3bb56 0 25%, #9a4e21 26% 100%);
+  box-shadow:
+    0 5px 0 #492b20,
+    inset 0 2px 3px #fff8;
+}
 
-    .click-button:hover { filter: brightness(1.08); }
+.chest::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 24%;
+  height: 5px;
+  background: #e89a35;
+  border-top: 2px solid #ffd16b;
+}
 
-    .click-button:active,
-    .click-button.pressed {
-      transform: translateY(9px) scale(.96);
-      box-shadow: 0 4px 0 #741824, 0 8px 12px #0007,
-                  inset 0 5px 8px #ffb09a;
-    }
+.chest::after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  top: 30%;
+  width: 7px;
+  height: 13px;
+  border: 1px solid #70451e;
+  border-radius: 3px;
+  background: #ffe27a;
+}
 
-    .click-button:focus-visible {
-      outline: 3px solid white;
-      outline-offset: 6px;
-    }
+.chest.one { left: 11%; top: 26%; }
+.chest.two { right: 12%; top: 34%; }
+.chest.three { left: 27%; bottom: 13%; }
+.chest.four { right: 27%; bottom: 16%; }
+.chest.five {
+  left: 50%;
+  top: 11%;
+  transform: translateX(-50%);
+  background: linear-gradient(#d9e3df 0 28%, #778b88 29% 100%);
+  border-color: #394b4b;
+}
 
-    .score {
-      padding: 5px 12px;
-      border-radius: 7px;
-      background: #172a26;
-      font-size: 19px;
-      font-weight: 800;
-      box-shadow: 0 4px 0 #0b1714;
-    }
+.counter {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  border: 2px solid #a9d8e6;
+  border-radius: 8px;
+  background: #123547;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #071c27;
+}
 
-    .upgrades {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 9px 16px;
-      border: 2px solid #9de3ff;
-      border-radius: 8px;
-      background: #1489c4;
-      color: white;
-      font-weight: 800;
-      box-shadow: 0 4px 0 #07537c;
-    }
+.center {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -42%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .click-button { transition-duration: 1ms; }
-    }
+.click-button {
+  width: clamp(96px, 12vw, 140px);
+  aspect-ratio: 1;
+  border: 5px solid #7e2119;
+  border-radius: 50%;
+  color: white;
+  font-size: clamp(25px, 4vw, 42px);
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(145deg, #ff5443, #df201e 70%, #b5141c);
+  box-shadow:
+    0 11px 0 #671721,
+    0 16px 18px #0007,
+    inset 0 4px 6px #ff9a83;
+  transition:
+    transform 150ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 150ms ease,
+    filter 150ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.click-button:hover { filter: brightness(1.07); }
+
+.click-button:active,
+.click-button.pressed {
+  transform: translateY(8px) scale(.97);
+  box-shadow:
+    0 3px 0 #671721,
+    0 7px 10px #0007,
+    inset 0 4px 6px #ff9a83;
+}
+
+.click-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 6px;
+}
+
+.score {
+  padding: 5px 12px;
+  border: 2px solid #153a30;
+  border-radius: 7px;
+  background: #172a26;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #0b1714;
+}
+
+.upgrades {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 15px;
+  border: 2px solid #a9eaff;
+  border-radius: 8px;
+  background: #1489c4;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #07537c;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .game {
+    width: 100vw;
+    height: 70vh;
+  }
+
+  .chest { transform: scale(.85); }
+  .chest.five { transform: translateX(-50%) scale(.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-button { transition-duration: 1ms; }
+}
+
   </style>
 </head>
 <body>
   <main class="game" aria-label="Игровая карта">
-    <div class="tiles" aria-hidden="true">
-      <script>
-        for (let i = 0; i < 112; i++) {
-          document.write('<div class="tile"></div>');
-        }
-      </script>
-    </div>
-
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
     <div class="path" aria-hidden="true"></div>
-    <div class="counter">🪙 <span id="coins">0</span></div>
+<div class="counter">🪙 <span id="coins">0</span></div>
 
-    <div class="chest one" aria-hidden="true"></div>
-    <div class="chest two" aria-hidden="true"></div>
-    <div class="chest three" aria-hidden="true"></div>
-    <div class="chest four" aria-hidden="true"></div>
+<div class="chest one" aria-hidden="true"></div>
+<div class="chest two" aria-hidden="true"></div>
+<div class="chest three" aria-hidden="true"></div>
+<div class="chest four" aria-hidden="true"></div>
+<div class="chest five" aria-hidden="true"></div>
 
-    <div class="center">
-      <button class="click-button" id="clickButton" aria-label="Получить монеты">✦</button>
-      <div class="score">Монеты: <span id="score">0</span></div>
-    </div>
+<div class="center">
+  <button class="click-button" id="clickButton" aria-label="Получить монеты">✦</button>
+  <div class="score">Монеты: <span id="score">0</span></div>
+</div>
 
-    <button class="upgrades" type="button">Улучшения</button>
+<button class="upgrades" type="button">Улучшения</button>
+
   </main>
-
   <script>
+    const tileContainer = document.getElementById("tiles");
+    for (let i = 0; i < 240; i++) {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tileContainer.appendChild(tile);
+    }
+
     let coins = 0;
     const button = document.getElementById("clickButton");
     const score = document.getElementById("score");
@@ -211,8 +296,9 @@
       button.classList.remove("pressed");
       void button.offsetWidth;
       button.classList.add("pressed");
-      window.setTimeout(() => button.classList.remove("pressed"), 150);
+      window.setTimeout(() => button.classList.remove("pressed"), 160);
     });
   </script>
 </body>
 </html>
+```
