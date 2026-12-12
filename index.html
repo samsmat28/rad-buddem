@@ -14,8 +14,6 @@ html, body {
 
 body {
   overflow: hidden;
-  display: grid;
-  place-items: center;
   background: #101923;
   color: white;
   font-family: system-ui, sans-serif;
@@ -25,8 +23,8 @@ body {
   --cols: 20;
   --rows: 12;
   position: relative;
-  width: min(100vw, 150vh);
-  height: min(100vh, 66.667vw);
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   background: #087c3d;
   isolation: isolate;
@@ -52,7 +50,7 @@ body {
 .tile:nth-child(11n) { background: #0c7139; }
 .tile:nth-child(13n) { background: #168d47; }
 
-/* Рваная кромка карты */
+/* Рваная тёмная кайма вокруг карты */
 .tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(3),
 .tile:nth-child(18), .tile:nth-child(19), .tile:nth-child(20),
 .tile:nth-child(21), .tile:nth-child(40),
@@ -66,7 +64,7 @@ body {
   background: #24574e;
 }
 
-/* Травинки и маленькие пятна земли */
+/* Небольшие травинки и пятна земли */
 .tile:nth-child(17n)::after,
 .tile:nth-child(23n)::after,
 .tile:nth-child(29n)::after {
@@ -96,45 +94,28 @@ body {
   opacity: .65;
 }
 
-.path {
+/* Центральная оранжевая площадка */
+.platform {
   position: absolute;
-  left: 42%;
-  top: 38%;
-  width: 16%;
-  height: 27%;
-  background: #f0a92d;
-  box-shadow: inset 0 0 0 2px #ffc14a;
-}
-
-.path::before,
-.path::after {
-  content: "";
-  position: absolute;
-  background: #f0a92d;
-  box-shadow: inset 0 0 0 2px #ffc14a;
-}
-
-.path::before {
-  left: -42%;
-  top: 24%;
-  width: 42%;
-  height: 48%;
-}
-
-.path::after {
-  right: -42%;
-  top: 25%;
-  width: 42%;
-  height: 35%;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 26vw, 260px);
+  height: clamp(130px, 24vh, 190px);
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(#f2a72c, #f2a72c) 25% 0 / 50% 25% no-repeat,
+    linear-gradient(#f2a72c, #f2a72c) 0 25% / 100% 50% no-repeat,
+    linear-gradient(#f2a72c, #f2a72c) 25% 75% / 50% 25% no-repeat;
+  filter: drop-shadow(0 3px 0 #b87921);
 }
 
 .chest {
   position: absolute;
   z-index: 2;
-  width: clamp(42px, 6vw, 62px);
-  height: clamp(31px, 4vw, 43px);
+  width: clamp(42px, 5vw, 58px);
+  height: clamp(31px, 4vh, 40px);
   border: 4px solid #63351d;
-  border-radius: 7px;
+  border-radius: 6px;
   background: linear-gradient(to bottom, #f3bb56 0 25%, #9a4e21 26% 100%);
   box-shadow: 0 5px 0 #492b20, inset 0 2px 3px #fff8;
 }
@@ -162,14 +143,14 @@ body {
   background: #ffe27a;
 }
 
-.chest.one { left: 11%; top: 26%; }
-.chest.two { right: 12%; top: 34%; }
-.chest.three { left: 27%; bottom: 13%; }
-.chest.four { right: 27%; bottom: 16%; }
+.chest.one { left: 13%; top: 27%; }
+.chest.two { left: 15%; top: 34%; }
+.chest.three { right: 15%; top: 38%; }
+.chest.four { right: 31%; bottom: 24%; }
 
 .chest.five {
   left: 50%;
-  top: 11%;
+  top: 7%;
   transform: translateX(-50%);
   background: linear-gradient(#d9e3df 0 28%, #778b88 29% 100%);
   border-color: #394b4b;
@@ -178,41 +159,37 @@ body {
 .counter {
   position: absolute;
   z-index: 5;
-  top: 10px;
-  left: 10px;
-  padding: 6px 12px;
+  top: 8px;
+  left: 8px;
+  padding: 5px 10px;
   border: 2px solid #a9d8e6;
-  border-radius: 8px;
+  border-radius: 5px;
   background: #123547;
+  font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 4px 0 #071c27;
+  box-shadow: 0 3px 0 #071c27;
 }
 
-.center {
+/* Кнопка чуть выше центра площадки, счётчик под ней */
+.click-button {
   position: absolute;
   z-index: 4;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -42%);
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-
-.click-button {
-  width: clamp(96px, 12vw, 140px);
+  width: clamp(82px, 11vw, 112px);
   aspect-ratio: 1;
-  border: 5px solid #7e2119;
+  transform: translate(-50%, -74%);
+  border: 5px solid #762019;
   border-radius: 50%;
   color: white;
-  font-size: clamp(25px, 4vw, 42px);
+  font-size: clamp(22px, 3vw, 34px);
   font-weight: 900;
   cursor: pointer;
-  background: linear-gradient(145deg, #ff5443, #df201e 70%, #b5141c);
+  background: linear-gradient(145deg, #f6372d, #d91819 72%, #a91019);
   box-shadow:
-    0 11px 0 #671721,
-    0 16px 18px #0007,
-    inset 0 4px 6px #ff9a83;
+    0 9px 0 #5f1720,
+    0 13px 15px #0008,
+    inset 0 4px 5px #ff8273;
   transition:
     transform 150ms cubic-bezier(.2, .8, .2, 1),
     box-shadow 150ms ease,
@@ -225,11 +202,11 @@ body {
 
 .click-button:active,
 .click-button.pressed {
-  transform: translateY(8px) scale(.97);
+  transform: translate(-50%, calc(-74% + 7px)) scale(.97);
   box-shadow:
-    0 3px 0 #671721,
-    0 7px 10px #0007,
-    inset 0 4px 6px #ff9a83;
+    0 2px 0 #5f1720,
+    0 5px 9px #0008,
+    inset 0 4px 5px #ff8273;
 }
 
 .click-button:focus-visible {
@@ -238,38 +215,39 @@ body {
 }
 
 .score {
-  padding: 5px 12px;
-  border: 2px solid #153a30;
-  border-radius: 7px;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 44px);
+  padding: 4px 10px;
+  border: 2px solid #173a30;
+  border-radius: 5px;
   background: #172a26;
-  font-size: 17px;
-  font-weight: 800;
-  box-shadow: 0 4px 0 #0b1714;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #0b1714;
 }
 
 .upgrades {
   position: absolute;
   z-index: 5;
-  right: 10px;
-  bottom: 10px;
-  padding: 8px 15px;
+  right: 8px;
+  bottom: 8px;
+  padding: 7px 13px;
   border: 2px solid #a9eaff;
-  border-radius: 8px;
+  border-radius: 5px;
   background: #1489c4;
   color: white;
   font-weight: 800;
-  box-shadow: 0 4px 0 #07537c;
+  box-shadow: 0 3px 0 #07537c;
   cursor: pointer;
 }
 
 @media (max-width: 600px) {
-  .game {
-    width: 100vw;
-    height: 70vh;
-  }
-
-  .chest { transform: scale(.85); }
-  .chest.five { transform: translateX(-50%) scale(.85); }
+  .chest { transform: scale(.82); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -281,7 +259,7 @@ body {
 <body>
   <main class="game" aria-label="Игровая карта">
     <div class="tiles" id="tiles" aria-hidden="true"></div>
-    <div class="path" aria-hidden="true"></div>
+    <div class="platform" aria-hidden="true"></div>
 <div class="counter">🪙 <span id="coins">0</span></div>
 
 <div class="chest one" aria-hidden="true"></div>
@@ -290,10 +268,8 @@ body {
 <div class="chest four" aria-hidden="true"></div>
 <div class="chest five" aria-hidden="true"></div>
 
-<div class="center">
-  <button class="click-button" id="clickButton" aria-label="Получить монеты">✦</button>
-  <div class="score">Монеты: <span id="score">0</span></div>
-</div>
+<button class="click-button" id="clickButton" aria-label="Получить монеты">✦</button>
+<div class="score">x<span id="score">0</span></div>
 
 <button class="upgrades" type="button">Улучшения</button>
 
