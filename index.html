@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кликер — карта</title>
+  <title>Кликер — поляна</title>
   <style>
     * { box-sizing: border-box; }
 html, body {
@@ -15,150 +15,162 @@ html, body {
 body {
   overflow: hidden;
   background: #101923;
-  color: white;
+  color: #fff;
   font-family: system-ui, sans-serif;
 }
 
 .game {
-  --cols: 20;
-  --rows: 12;
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #087c3d;
   isolation: isolate;
+  background:
+    radial-gradient(ellipse at 22% 30%, #87994b 0 8%, transparent 8.5%),
+    radial-gradient(ellipse at 68% 68%, #b4b96b 0 7%, transparent 7.5%),
+    radial-gradient(ellipse at 43% 82%, #87984b 0 9%, transparent 9.5%),
+    radial-gradient(ellipse at 83% 30%, #b0b868 0 6%, transparent 6.5%),
+    radial-gradient(ellipse at 30% 67%, #aeb865 0 10%, transparent 10.5%),
+    linear-gradient(174deg, transparent 0 73%, #d1b77b 73.2% 76%, #188571 76.3% 100%),
+    radial-gradient(ellipse at 50% 43%, #a8b762 0 45%, #899b4e 85%);
 }
 
-.tiles {
+.grass-details {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  grid-template-rows: repeat(var(--rows), 1fr);
-}
-
-.tile {
-  position: relative;
-  overflow: hidden;
-  background: #159747;
-}
-
-.tile:nth-child(4n) { background: #087c3d; }
-.tile:nth-child(5n) { background: #20a64c; }
-.tile:nth-child(7n) { background: #128744; }
-.tile:nth-child(11n) { background: #0c7139; }
-.tile:nth-child(13n) { background: #168d47; }
-
-/* Рваная тёмная кайма вокруг карты */
-.tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(3),
-.tile:nth-child(18), .tile:nth-child(19), .tile:nth-child(20),
-.tile:nth-child(21), .tile:nth-child(40),
-.tile:nth-child(41), .tile:nth-child(60),
-.tile:nth-child(161), .tile:nth-child(180),
-.tile:nth-child(181), .tile:nth-child(182),
-.tile:nth-child(199), .tile:nth-child(200),
-.tile:nth-child(22), .tile:nth-child(39),
-.tile:nth-child(42), .tile:nth-child(59),
-.tile:nth-child(162), .tile:nth-child(179) {
-  background: #24574e;
-}
-
-/* Небольшие травинки и пятна земли */
-.tile:nth-child(17n)::after,
-.tile:nth-child(23n)::after,
-.tile:nth-child(29n)::after {
-  content: "";
-  position: absolute;
-  left: 22%;
-  top: 28%;
-  width: 3px;
-  height: 5px;
-  border-radius: 100% 0;
-  background: #83b94a;
-  transform: rotate(28deg);
-  box-shadow: 5px 3px 0 #75a943;
-  opacity: .8;
-}
-
-.tile:nth-child(31n)::before,
-.tile:nth-child(47n)::before {
-  content: "";
-  position: absolute;
-  right: 18%;
-  bottom: 20%;
-  width: 7px;
-  height: 4px;
-  border-radius: 50%;
-  background: #286c3e;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #e8d18c 0 2px, transparent 3px),
+    radial-gradient(circle, #d5c77a 0 2px, transparent 3px),
+    radial-gradient(ellipse, #758943 0 3px, transparent 4px);
+  background-size: 97px 83px, 131px 107px, 73px 91px;
+  background-position: 12px 19px, 55px 42px, 25px 68px;
   opacity: .65;
 }
 
-/* Центральная оранжевая площадка */
-.platform {
+.path {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(150px, 26vw, 260px);
-  height: clamp(130px, 24vh, 190px);
-  transform: translate(-50%, -50%);
-  background:
-    linear-gradient(#f2a72c, #f2a72c) 25% 0 / 50% 25% no-repeat,
-    linear-gradient(#f2a72c, #f2a72c) 0 25% / 100% 50% no-repeat,
-    linear-gradient(#f2a72c, #f2a72c) 25% 75% / 50% 25% no-repeat;
-  filter: drop-shadow(0 3px 0 #b87921);
+  z-index: 1;
+  left: 34%;
+  top: -2%;
+  width: 32%;
+  height: 27%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d9c28d, #c6aa73);
+  clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%);
+  border-bottom: 5px solid #9a8159;
 }
 
-.chest {
+.path::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 32px,
+    #b39968 33px 37px
+  );
+  opacity: .75;
+}
+
+.rock {
   position: absolute;
   z-index: 2;
-  width: clamp(42px, 5vw, 58px);
-  height: clamp(31px, 4vh, 40px);
-  border: 4px solid #63351d;
-  border-radius: 6px;
-  background: linear-gradient(to bottom, #f3bb56 0 25%, #9a4e21 26% 100%);
-  box-shadow: 0 5px 0 #492b20, inset 0 2px 3px #fff8;
+  width: 36px;
+  height: 25px;
+  border: 2px solid #766e59;
+  border-radius: 45% 40% 35% 45%;
+  background: linear-gradient(145deg, #c1b99b 0 35%, #8d8874 36% 100%);
+  box-shadow: 0 4px 0 #70694e;
 }
 
-.chest::before {
+.rock.one {
+  left: 28%;
+  top: 15%;
+  transform: rotate(-18deg);
+}
+
+.rock.two {
+  right: 22%;
+  top: 12%;
+  width: 25px;
+  height: 18px;
+  transform: rotate(22deg);
+}
+
+.rock.three {
+  left: 54%;
+  top: 23%;
+  width: 20px;
+  height: 15px;
+}
+
+.tree {
+  position: absolute;
+  z-index: 3;
+  width: 145px;
+  height: 150px;
+  border-radius: 48% 52% 42% 48%;
+  background:
+    radial-gradient(ellipse at 30% 30%, #657b3e 0 18%, transparent 19%),
+    radial-gradient(ellipse at 65% 25%, #718743 0 20%, transparent 21%),
+    radial-gradient(ellipse at 48% 55%, #5f753a 0 25%, transparent 26%),
+    radial-gradient(ellipse at 72% 65%, #6c8140 0 20%, transparent 21%),
+    radial-gradient(ellipse at 35% 72%, #738849 0 22%, transparent 23%);
+  filter: drop-shadow(0 7px 0 #4e6636);
+}
+
+.tree::before {
   content: "";
   position: absolute;
-  left: -3px;
-  right: -3px;
-  top: 24%;
-  height: 5px;
-  background: #e89a35;
-  border-top: 2px solid #ffd16b;
+  left: 36%;
+  bottom: -10px;
+  z-index: -1;
+  width: 42%;
+  height: 35px;
+  border-radius: 40%;
+  background: #67452c;
 }
 
-.chest::after {
-  content: "";
+.tree.left {
+  left: -35px;
+  top: -28px;
+}
+
+.tree.right {
+  right: -42px;
+  top: 21%;
+}
+
+.tree.top {
+  right: 14%;
+  top: -90px;
+  width: 125px;
+  height: 120px;
+}
+
+.bridge {
   position: absolute;
-  left: 45%;
-  top: 30%;
-  width: 7px;
-  height: 13px;
-  border: 1px solid #70451e;
-  border-radius: 3px;
-  background: #ffe27a;
-}
-
-.chest.one { left: 13%; top: 27%; }
-.chest.two { left: 15%; top: 34%; }
-.chest.three { right: 15%; top: 38%; }
-.chest.four { right: 31%; bottom: 24%; }
-
-.chest.five {
+  z-index: 2;
   left: 50%;
-  top: 7%;
+  bottom: 0;
+  width: 110px;
+  height: 22%;
   transform: translateX(-50%);
-  background: linear-gradient(#d9e3df 0 28%, #778b88 29% 100%);
-  border-color: #394b4b;
+  border-right: 8px solid #765739;
+  border-left: 8px solid #765739;
+  background: repeating-linear-gradient(
+    180deg,
+    #a17b4e 0 23px,
+    #684b32 24px 27px
+  );
+  box-shadow: inset 4px 0 #c09a65, inset -4px 0 #c09a65;
 }
 
 .counter {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   top: 8px;
   left: 8px;
   padding: 5px 10px;
@@ -170,35 +182,36 @@ body {
   box-shadow: 0 3px 0 #071c27;
 }
 
-/* Кнопка чуть выше центра площадки, счётчик под ней */
 .click-button {
   position: absolute;
-  z-index: 4;
-  left: 50%;
+  z-index: 5;
   top: 50%;
+  left: 50%;
   width: clamp(82px, 11vw, 112px);
   aspect-ratio: 1;
   transform: translate(-50%, -74%);
   border: 5px solid #762019;
   border-radius: 50%;
-  color: white;
-  font-size: clamp(22px, 3vw, 34px);
-  font-weight: 900;
-  cursor: pointer;
+  color: #fff;
   background: linear-gradient(145deg, #f6372d, #d91819 72%, #a91019);
   box-shadow:
     0 9px 0 #5f1720,
     0 13px 15px #0008,
     inset 0 4px 5px #ff8273;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform 150ms cubic-bezier(.2, .8, .2, 1),
     box-shadow 150ms ease,
     filter 150ms ease;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.click-button:hover { filter: brightness(1.07); }
+.click-button:hover {
+  filter: brightness(1.07);
+}
 
 .click-button:active,
 .click-button.pressed {
@@ -216,9 +229,9 @@ body {
 
 .score {
   position: absolute;
-  z-index: 5;
-  left: 50%;
+  z-index: 6;
   top: 50%;
+  left: 50%;
   transform: translate(-50%, 44px);
   padding: 4px 10px;
   border: 2px solid #173a30;
@@ -233,40 +246,56 @@ body {
 
 .upgrades {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   right: 8px;
   bottom: 8px;
   padding: 7px 13px;
   border: 2px solid #a9eaff;
   border-radius: 5px;
+  color: #fff;
   background: #1489c4;
-  color: white;
   font-weight: 800;
   box-shadow: 0 3px 0 #07537c;
   cursor: pointer;
 }
 
 @media (max-width: 600px) {
-  .chest { transform: scale(.82); }
+  .tree {
+    transform: scale(.75);
+  }
+
+  .tree.left {
+    transform-origin: top left;
+  }
+
+  .tree.right {
+    transform-origin: top right;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .click-button { transition-duration: 1ms; }
+  .click-button {
+    transition-duration: 1ms;
+  }
 }
 
   </style>
 </head>
 <body>
   <main class="game" aria-label="Игровая карта">
-    <div class="tiles" id="tiles" aria-hidden="true"></div>
-    <div class="platform" aria-hidden="true"></div>
-<div class="counter">🪙 <span id="coins">0</span></div>
+    <div class="grass-details" aria-hidden="true"></div>
+    <div class="path" aria-hidden="true"></div>
+<div class="rock one" aria-hidden="true"></div>
+<div class="rock two" aria-hidden="true"></div>
+<div class="rock three" aria-hidden="true"></div>
 
-<div class="chest one" aria-hidden="true"></div>
-<div class="chest two" aria-hidden="true"></div>
-<div class="chest three" aria-hidden="true"></div>
-<div class="chest four" aria-hidden="true"></div>
-<div class="chest five" aria-hidden="true"></div>
+<div class="tree left" aria-hidden="true"></div>
+<div class="tree right" aria-hidden="true"></div>
+<div class="tree top" aria-hidden="true"></div>
+
+<div class="bridge" aria-hidden="true"></div>
+
+<div class="counter">🪙 <span id="coins">0</span></div>
 
 <button class="click-button" id="clickButton" aria-label="Получить монеты">✦</button>
 <div class="score">x<span id="score">0</span></div>
@@ -275,15 +304,8 @@ body {
 
   </main>
   <script>
-    const tileContainer = document.getElementById("tiles");
-
-    for (let i = 0; i < 240; i++) {
-      const tile = document.createElement("div");
-      tile.className = "tile";
-      tileContainer.appendChild(tile);
-    }
-
     let coins = 0;
+
     const button = document.getElementById("clickButton");
     const score = document.getElementById("score");
     const counter = document.getElementById("coins");
@@ -296,7 +318,10 @@ body {
       button.classList.remove("pressed");
       void button.offsetWidth;
       button.classList.add("pressed");
-      window.setTimeout(() => button.classList.remove("pressed"), 160);
+
+      window.setTimeout(() => {
+        button.classList.remove("pressed");
+      }, 160);
     });
   </script>
 </body>
