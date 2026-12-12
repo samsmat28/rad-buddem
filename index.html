@@ -42,6 +42,7 @@ body {
 
 .tile {
   position: relative;
+  overflow: hidden;
   background: #159747;
 }
 
@@ -49,8 +50,9 @@ body {
 .tile:nth-child(5n) { background: #20a64c; }
 .tile:nth-child(7n) { background: #128744; }
 .tile:nth-child(11n) { background: #0c7139; }
+.tile:nth-child(13n) { background: #168d47; }
 
-/* Рваные тёмные участки по краям карты */
+/* Рваная кромка карты */
 .tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(3),
 .tile:nth-child(18), .tile:nth-child(19), .tile:nth-child(20),
 .tile:nth-child(21), .tile:nth-child(40),
@@ -64,11 +66,34 @@ body {
   background: #24574e;
 }
 
-/* Небольшие тёмные прорехи и неровности */
-.tile:nth-child(26), .tile:nth-child(47), .tile:nth-child(73),
-.tile:nth-child(108), .tile:nth-child(137), .tile:nth-child(155),
-.tile:nth-child(167), .tile:nth-child(95) {
-  background: #176f43;
+/* Травинки и маленькие пятна земли */
+.tile:nth-child(17n)::after,
+.tile:nth-child(23n)::after,
+.tile:nth-child(29n)::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 28%;
+  width: 3px;
+  height: 5px;
+  border-radius: 100% 0;
+  background: #83b94a;
+  transform: rotate(28deg);
+  box-shadow: 5px 3px 0 #75a943;
+  opacity: .8;
+}
+
+.tile:nth-child(31n)::before,
+.tile:nth-child(47n)::before {
+  content: "";
+  position: absolute;
+  right: 18%;
+  bottom: 20%;
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: #286c3e;
+  opacity: .65;
 }
 
 .path {
@@ -110,11 +135,8 @@ body {
   height: clamp(31px, 4vw, 43px);
   border: 4px solid #63351d;
   border-radius: 7px;
-  background:
-    linear-gradient(to bottom, #f3bb56 0 25%, #9a4e21 26% 100%);
-  box-shadow:
-    0 5px 0 #492b20,
-    inset 0 2px 3px #fff8;
+  background: linear-gradient(to bottom, #f3bb56 0 25%, #9a4e21 26% 100%);
+  box-shadow: 0 5px 0 #492b20, inset 0 2px 3px #fff8;
 }
 
 .chest::before {
@@ -144,6 +166,7 @@ body {
 .chest.two { right: 12%; top: 34%; }
 .chest.three { left: 27%; bottom: 13%; }
 .chest.four { right: 27%; bottom: 16%; }
+
 .chest.five {
   left: 50%;
   top: 11%;
@@ -277,6 +300,7 @@ body {
   </main>
   <script>
     const tileContainer = document.getElementById("tiles");
+
     for (let i = 0; i < 240; i++) {
       const tile = document.createElement("div");
       tile.className = "tile";
